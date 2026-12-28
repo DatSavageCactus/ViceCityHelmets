@@ -1,4 +1,4 @@
--- ViceCityHelmets 1.0.0 by DatSavageCactus: pick the helmet Jason and Lucia wear, each their own, on every bike
+-- ViceCityHelmets 1.0.1 by DatSavageCactus: pick the helmet Jason and Lucia wear, each their own, on every bike
 -- (VISE, GTA VI 1.0.2.1, offline story mode)
 -- Copyright (c) 2026 DatSavageCactus. MIT License.
 --
@@ -77,7 +77,7 @@ local LIST: { [string]: { Helmet } } = {
 
 local GIVEN = { J = LIST.J[1], L = LIST.L[1] } -- what each has without the shop: matte black, sport
 
--- The GoPros' places on the helmet, as items for the wardrobe. They are made from a helmet, since that is what the wardrobe's
+-- No GoPro and the GoPros' places on the helmet, as items for the wardrobe. They are made from a helmet, since that is what the wardrobe's
 -- headwear place takes, but the .asi tells the wardrobe that there is nothing to put on. Never change what the items are called:
 -- they are in saves.
 local GOPROS: { [string]: { Helmet } } = { J = {}, L = {} }
@@ -85,7 +85,7 @@ local camera_names: { [string]: string } = {}
 local function add_camera(id: string, name: string)
     camera_names["vicecityhelmets_gopro_" .. id] = name
     for who, list in LIST do
-        for _, p in { { "top", "Top" }, { "left", "Left side" }, { "right", "Right side" } } do
+        for _, p in { { "off", "No GoPro" }, { "top", "Top" }, { "left", "Left side" }, { "right", "Right side" } } do
             local h = table.clone(list[1])
             h.kind, h.colour, h.slots, h.bad = "GoPro", p[2], {}, false
             h.copy = vise.joaat("vicecityhelmets2_gopro_" .. (if id == "hero" then "" else id .. "_") .. p[1] .. "_" .. string.lower(who))
@@ -202,9 +202,9 @@ local function find_cameras()
         local b = buffer.create(0x40)
         buffer.writeu32(b, 0, i - 1)
         buffer.writeu32(b, 4, vise.joaat("vicecityhelmets_gopro_" .. c.id))
-        for k = 1, 3 do
-            buffer.writeu32(b, 4 + k * 4, GOPROS.J[(i - 1) * 3 + k].copy)
-            buffer.writeu32(b, 16 + k * 4, GOPROS.L[(i - 1) * 3 + k].copy)
+        for k = 1, 4 do
+            buffer.writeu32(b, 4 + k * 4, GOPROS.J[(i - 1) * 4 + k].copy)
+            buffer.writeu32(b, 20 + k * 4, GOPROS.L[(i - 1) * 4 + k].copy)
         end
         call("ITEMDATABASE::ITEMDATABASE_FILLOUT_ITEM_INFO", "u32,buf,i32->b", LINK, b, 4)
     end
@@ -1299,4 +1299,4 @@ vise.on_unload(function(reason: string)
     end
 end)
 
-log("1.0.0 ready")
+log("1.0.1 ready")

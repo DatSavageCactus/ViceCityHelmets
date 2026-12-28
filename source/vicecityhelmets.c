@@ -12,9 +12,9 @@
 // 3. The wardrobe's Helmets section. VISE can add one list, not lists inside it. So once ViceCityHelmets.luau has put every
 //    helmet in it, this sorts them into one list per type. Helmets becomes a page of lists like the game's own Headwear.
 // 4. The check mark. The game checks what the inventory calls worn, and it never says so of our copies. For the wardrobe's
-//    script only, this says it of the helmet that is on, and of the GoPro's place. It hears a pick when it is made, so the
+//    script only, this says it of the helmet that is on, and of the GoPro's place, or of No GoPro. It hears a pick when it is made, so the
 //    check is right the first time the tiles are drawn again.
-// 5. The GoPros page: a list per camera, with the places it can sit. The wardrobe only lists what has clothes, so there they
+// 5. The GoPros page: a list per camera, with No GoPro and the places it can sit. The wardrobe only lists what has clothes, so there they
 //    look like the helmet they are copied from. When one is picked, the game is given the helmet that is on already, or
 //    nothing: so the head stays as it is. For other scripts they are the game's own kind without clothes (NO_CLOTHES). What
 //    is picked goes to GoPro.luau, which puts the camera there. Which cameras there are is told by ViceCityHelmets.luau,
@@ -126,12 +126,13 @@ static struct { uint32_t item; uint64_t key; volatile LONG told; } own[] = {
 #define OWN (sizeof own / sizeof *own)
 static int can_find;
 #define CAMERAS 8
-#define EACH 6 // Top, Left side, Right side: Jason's, then Lucia's
+#define SPOTS 4 // No GoPro, Top, Left side, Right side
+#define EACH (SPOTS * 2) // Jason's, then Lucia's
 static struct { uint32_t key, items[EACH]; } cameras[CAMERAS]; // key: of its list
 static int n_cameras;
 #define OURS (HELMETS + CAMERAS * EACH)
 #define CAMERA(i) (((i) - (int)HELMETS) / EACH)
-#define SPOT(i) (CAMERA(i) * 3 + ((i) - (int)HELMETS) % 3 + 1) // where a GoPro is, as the scripts say it: 1 to 3 the first camera, 4 to 6 the next
+#define SPOT(i) (((i) - (int)HELMETS) % SPOTS ? CAMERA(i) * 3 + ((i) - (int)HELMETS) % SPOTS : 0) // where a GoPro is, as the scripts say it: 0 nowhere, 1 to 3 the first camera, 4 to 6 the next
 static uint8_t may[256]; // by an item's last byte: whether it can be one of ours
 
 // One of ours: 0 to HELMETS - 1 a helmet, from there a GoPro. -1: not ours.
@@ -547,7 +548,7 @@ static int is_on(int i) { return i >= (int)HELMETS ? place == (uint32_t)SPOT(i) 
 static void used(int i, int on) {
   if (i >= (int)HELMETS) {
     uint32_t to = (uint32_t)SPOT(i);
-    place = place == to ? 0 : to;
+    place = place == to ? 0 : to; // the checked place again takes it off too; No GoPro is always off
     if (++presses <= 40) SAY("wardrobe: GoPro %d picked: %s", CAMERA(i) + 1, !place ? "off" : place % 3 == 1 ? "top" : place % 3 == 2 ? "left side" : "right side");
     return;
   }
@@ -574,7 +575,7 @@ static int link(uint32_t *b, uint32_t who) {
     settle();
     worn = b[0]; worn_at = now;
     if (now < guess_to && worn == guess && now > guess_from + 400) guess_to = 0; // not sooner: it may be from before the pick
-    b[2] = picks; b[3] = pick; b[4] = pick_off; b[5] = 11;
+    b[2] = picks; b[3] = pick; b[4] = pick_off; b[5] = 12;
     b[6] = gopro_at && now - gopro_at < 3000;
   } else if (who == 2) {
     if (b[0] == presses) place = b[1] <= CAMERAS * 3 ? b[1] : 0; // it knows of every press, so it is right
@@ -682,8 +683,8 @@ __declspec(dllexport) void ViceHookOnLoad(void) {
     may[(uint8_t)(helmets[i].copy = joaat(name))] = 1;
   }
   for (int i = 0; i < EACH; i++) { // the first camera, which can be in a save already
-    static const char *const names[] = {"top", "left", "right"};
-    char name[40]; snprintf(name, sizeof name, "vicecityhelmets2_gopro_%s_%c", names[i % 3], i < 3 ? 'j' : 'l');
+    static const char *const names[] = {"off", "top", "left", "right"};
+    char name[40]; snprintf(name, sizeof name, "vicecityhelmets2_gopro_%s_%c", names[i % SPOTS], i < SPOTS ? 'j' : 'l');
     may[(uint8_t)(cameras[0].items[i] = joaat(name))] = 1;
   }
   cameras[0].key = joaat("vicecityhelmets_gopro_hero");
@@ -702,7 +703,7 @@ __declspec(dllexport) void ViceHookOnLoad(void) {
   // both or neither: a GoPro that is asked about must also be able to answer
   if (mem_read(game + ITEM_INFO, b, sizeof B_NATIVE) && !memcmp(b, B_NATIVE, sizeof B_NATIVE)) hooks[4] = install(self, game + INV_ITEM, h_inv, (void **)&o_inv, B_NATIVE, sizeof B_NATIVE);
   if (hooks[4]) hooks[5] = install(self, game + ITEM_INFO, h_info, (void **)&o_info, B_NATIVE, sizeof B_NATIVE);
-  char s[200]; snprintf(s, sizeof s, "ViceCityHelmets 1.0.0: wheel %s, tile colours %s, tile pictures %s, our own pictures %s, types %s, check mark and GoPros %s", hooks[0] ? "on" : "OFF", hooks[1] ? "on" : "OFF", hooks[3] ? "on" : "OFF", hooks[3] && can_find ? "on" : "OFF",
+  char s[200]; snprintf(s, sizeof s, "ViceCityHelmets 1.0.1: wheel %s, tile colours %s, tile pictures %s, our own pictures %s, types %s, check mark and GoPros %s", hooks[0] ? "on" : "OFF", hooks[1] ? "on" : "OFF", hooks[3] ? "on" : "OFF", hooks[3] && can_find ? "on" : "OFF",
                                can_sort && hooks[5] ? "on" : "OFF", hooks[5] ? "on" : "OFF");
   say(s); line(s, (int)strlen(s));
 }

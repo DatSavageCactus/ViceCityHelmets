@@ -2,7 +2,7 @@
 
 **Helmets that stay on, for GTA VI on PC.** By DatSavageCactus.
 
-This is version 1.0.0, for offline story mode.
+This is version 1.0.1, for offline story mode.
 
 ## What it does
 
@@ -12,7 +12,7 @@ This is version 1.0.0, for offline story mode.
 
 Everything is free.
 
-Want a GoPro on your helmet? Add [ViceCityGoPros](https://github.com/DatSavageCactus/ViceCityGoPros). The wardrobe then gets a GoPros page under Helmets.
+Want a GoPro on your helmet? Add [ViceCityGoPros](https://github.com/DatSavageCactus/ViceCityGoPros). The wardrobe then gets a GoPros page under Helmets, where you pick its place or **No GoPro**.
 
 Want to pick your helmets up in a store instead? Add [ViceCityShop](https://github.com/DatSavageCactus/ViceCityShop). The wardrobe then starts with one helmet and fills up with what you take at the shop.
 
@@ -28,7 +28,7 @@ It has only been played on Linux with VODKA 0.9.2.
 
 1. Close the game and back up your saves.
 2. Download the zip from [Releases](https://github.com/DatSavageCactus/ViceCityHelmets/releases) and extract it into the folder that holds `vodka.exe`, so its `scripts` and `mods` folders merge with yours.
-3. Start the game. `vise.log` should say `ViceCityHelmets: 1.0.0 ready`.
+3. Start the game. `vise.log` should say `ViceCityHelmets: 1.0.1 ready`.
 
 ## Removing it
 
