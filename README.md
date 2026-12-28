@@ -1,6 +1,6 @@
 # ViceCityHelmets
 
-**Helmets that stay on, and a GoPro for them, for GTA VI on PC.** By DatSavageCactus.
+**Helmets that stay on, for GTA VI on PC.** By DatSavageCactus.
 
 This is version 1.0.0, for offline story mode.
 
@@ -9,9 +9,10 @@ This is version 1.0.0, for offline story mode.
 - **38 of the game's own helmets,** 19 for Jason and 19 for Lucia: Sport, Off-Road, Open Face, Half, Skate and Bicycle.
 - **They're in the wardrobe:** Accessories > Helmets, sorted by type, with a picture for every color.
 - **They stay on,** on foot and on any bike. Take the helmet off and put it back on from the item wheel, under Headgear.
-- **A GoPro on your helmet.** Pick Top, Left side or Right side in Accessories > Helmets > GoPros.
 
 Everything is free.
+
+Want a GoPro on your helmet? Add [ViceCityGoPros](https://github.com/DatSavageCactus/ViceCityGoPros). The wardrobe then gets a GoPros page under Helmets.
 
 Want to pick your helmets up in a store instead? Add [ViceCityShop](https://github.com/DatSavageCactus/ViceCityShop). The wardrobe then starts with one helmet and fills up with what you take at the shop.
 
@@ -20,7 +21,6 @@ Want to pick your helmets up in a store instead? Add [ViceCityShop](https://gith
 - GTA VI 1.0.2.1. Other versions aren't supported.
 - **VISE 1.0.1:** [download](https://github.com/letilav0/VISE/releases/download/v1.0.1/VISE-Runner-Bundle-1.0.1-windows-x64.zip). The mod needs `vise-luau.asi` and `vise-textures.asi` in `plugins`, and VISE's `scripts\lib` files. Copy them in by hand: VISE's own installer moves `ViceHook.dll` out of `mods`.
 - **ViceHook:** [download 0.34.0](https://github.com/0x000NULL/vicehook/releases/download/v0.34.0/ViceHook-0.34.0-windows-x64.zip). `ViceHook.dll` goes in `mods`.
-- Optional: [BikeLifeVice](https://github.com/DatSavageCactus/BikeLifeVice) 1.4.1. Its F1 menu gets a GoPro page where you can move the camera.
 
 It has only been played on Linux with VODKA 0.9.2.
 
@@ -32,11 +32,10 @@ It has only been played on Linux with VODKA 0.9.2.
 
 ## Removing it
 
-Take the helmet off first. Then delete `scripts\ViceCityHelmets.luau`, `scripts\GoPro.luau`, `scripts\lib\gopro_wear.luau`, `scripts\lib\gopro_car.luau`, `mods\ViceCityHelmets.asi` and `mods\textures\vicecityhelmets_*.dgtex`.
+Take the helmet off first. Then delete `scripts\ViceCityHelmets.luau`, `mods\ViceCityHelmets.asi` and `mods\textures\vicecityhelmets_*.dgtex`.
 
 ## Good to know
 
-- The GoPro uses the game's own small action camera as its model.
 - The mod never changes the game's Auto Equip Helmet setting.
 - The wardrobe pictures are drawn for this mod from the shape of each helmet. Their colors go by the color's name, so a pattern can look a little different on the helmet.
 
@@ -50,4 +49,4 @@ Take the helmet off first. Then delete `scripts\ViceCityHelmets.luau`, `scripts\
 
 MIT License, see [LICENSE](LICENSE). Helmet names and hashes come from [Kerosene](https://github.com/ACDevkit/Kerosene) (MIT). It runs on [VISE](https://github.com/letilav0/VISE) and [ViceHook](https://github.com/0x000NULL/vicehook). Thank you.
 
-This is a fan project. It isn't made or endorsed by Rockstar Games, Take-Two or GoPro.
+This is a fan project. It isn't made or endorsed by Rockstar Games or Take-Two.
