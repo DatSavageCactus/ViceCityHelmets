@@ -39,6 +39,10 @@ Take the helmet off first. Then delete `scripts\ViceCityHelmets.luau`, `mods\Vic
 - The mod never changes the game's Auto Equip Helmet setting.
 - The wardrobe pictures are drawn for this mod from the shape of each helmet. Their colors go by the color's name, so a pattern can look a little different on the helmet.
 
+## Known issues, to be fixed later
+
+- With ViceCityGoPros installed: the GoPro floats while the wardrobe menu is open. Pick your mount and leave the menu, and it sits right.
+
 ## If something is wrong
 
 - **No Helmets page:** check that `mods\ViceCityHelmets.asi` and `mods\ViceHook.dll` are there, and look in `mods\ViceCityHelmets.log`.
