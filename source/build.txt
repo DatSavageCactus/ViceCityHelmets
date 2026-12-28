@@ -1,0 +1,1 @@
+clang --target=x86_64-w64-windows-gnu -fms-extensions -O2 -s -fuse-ld=lld -Wall -shared -o ViceCityHelmets.asi vicecityhelmets.c
